@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Transpiler Options</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 32px;
+      background: #f9fafb;
+      color: #1f2937;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 32px;
+    }
+
+    .section {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #111827;
+    }
+
+    .section p {
+      color: #6b7280;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+      ring: 2px solid #e0e7ff;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      animation: slideIn 0.2s ease-out;
+      z-index: 1000;
+    }
+
+    .toast.success {
+      background: #10b981;
+      color: white;
+    }
+
+    .toast.error {
+      background: #ef4444;
+      color: white;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    code {
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>SQL Transpiler Configuration</h1>
+  <p class="subtitle">Configure domains and SQL dialects for the extension</p>
+
+  <div class="section">
+    <h2>Target Domains</h2>
+    <p>Enter URL patterns where the extension should be active (one per line). Chrome requires match patterns with wildcards.</p>
+
+    <label for="domains">URL Patterns</label>
+    <textarea id="domains" placeholder="https://pastebin.com/*
+https://sql-editor.company.com/*
+http://localhost:3000/*"></textarea>
+    <div class="hint">
+      Examples: <code>https://example.com/*</code>, <code>http://localhost:8000/*</code>, <code>file:///*</code><br>
+      Format: Must contain <code>*</code> wildcard. For file URLs, enable "Allow access to file URLs" in chrome://extensions/
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>SQL Dialects</h2>
+    <p>Enter SQL dialects to support (one per line). The extension will create conversion options for each pair.</p>
+
+    <label for="dialects">Supported Dialects</label>
+    <textarea id="dialects" placeholder="presto
+spark
+trino
+hive
+mysql
+postgres"></textarea>
+    <div class="hint">Supported by sqlglot: presto, spark, trino, hive, mysql, postgres, bigquery, snowflake, redshift, and more</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" id="save">Save Settings</button>
+    <button class="btn-secondary" id="reset">Reset to Defaults</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

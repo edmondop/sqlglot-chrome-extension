@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SQLGlot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 400px;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px;
+      background: #ffffff;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 16px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+
+    .description {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #374151;
+      margin-bottom: 24px;
+    }
+
+    .instructions {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .instructions h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .instructions ol {
+      margin-left: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #4b5563;
+    }
+
+    .instructions li {
+      margin-bottom: 8px;
+    }
+
+    .instructions code {
+      background: #e5e7eb;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 12px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .footer a {
+      color: #4f46e5;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-settings {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .btn-settings:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/sqlglot-128.png" alt="SQLGlot Logo" class="logo">
+    <h1>SQLGlot</h1>
+    <div class="subtitle">SQL Dialect Transpiler</div>
+  </div>
+
+  <div class="description">
+    <strong>SQLGlot in the browser</strong> for people who work with SQL in the browser. Instantly convert SQL between 20+ dialects including Presto, Spark, Trino, MySQL, PostgreSQL, BigQuery, Snowflake, and more.
+  </div>
+
+  <div class="instructions">
+    <h2>How to Use</h2>
+    <ol>
+      <li>Select SQL text on any webpage</li>
+      <li>Right-click → <strong>SQLGlot</strong> → <strong>Convert</strong></li>
+      <li>Choose target and source dialects</li>
+      <li>Converted SQL is copied to clipboard</li>
+    </ol>
+  </div>
+
+  <div class="instructions">
+    <h2>Keyboard Shortcuts</h2>
+    <ol>
+      <li><code>Alt+Shift+S</code> - Convert Presto to Spark</li>
+      <li><code>Alt+Shift+P</code> - Convert Spark to Presto</li>
+    </ol>
+  </div>
+
+  <button id="settings-btn" class="btn-settings">Open Settings</button>
+
+  <div class="footer">
+    <a href="https://github.com/tobymao/sqlglot" target="_blank">SQLGlot on GitHub</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

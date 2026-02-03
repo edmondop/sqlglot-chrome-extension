@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SQLGlot CodeMirror Test</title>
+</head>
+<body>
+  <h1>CodeMirror Mock Test Page</h1>
+
+  <!-- Mock CodeMirror 6 structure (mimics CM6 DOM) -->
+  <div class="cm-editor">
+    <div class="cm-scroller">
+      <div class="cm-content" contenteditable="true">SELECT APPROX_DISTINCT(user_id) as unique_users
+FROM events
+WHERE date >= DATE '2024-01-01'</div>
+    </div>
+  </div>
+
+  <!-- Hidden element to capture dispatch calls -->
+  <div id="cm-replace-result" style="display:none;"></div>
+
+  <script>
+    // Mock CodeMirror 6 EditorView on the .cm-content element
+    var fullText = document.querySelector('.cm-content').textContent;
+    var cmContent = document.querySelector('.cm-content');
+    cmContent.cmView = {
+      view: {
+        state: {
+          selection: {
+            main: { from: 0, to: fullText.length }
+          }
+        },
+        dispatch: function(tr) {
+          // Record that dispatch was called and capture the inserted text
+          var result = document.getElementById('cm-replace-result');
+          if (tr.changes && tr.changes.insert) {
+            result.textContent = tr.changes.insert;
+          }
+          result.setAttribute('data-called', 'true');
+        },
+        focus: function() {}
+      }
+    };
+  </script>
+</body>
+</html>

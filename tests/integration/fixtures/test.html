@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SQLGlot Extension Test - http://localhost:8000</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 300px;
+      padding: 12px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 14px;
+      border: 2px solid #d1d5db;
+      border-radius: 6px;
+    }
+    .instructions {
+      margin-bottom: 20px;
+      padding: 12px;
+      background: #f0f9ff;
+      border-left: 4px solid #3b82f6;
+      border-radius: 4px;
+    }
+    .instructions ol {
+      margin: 10px 0 0 20px;
+    }
+    .instructions li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>SQLGlot Extension Test Page</h1>
+
+  <div class="instructions">
+    <strong>Setup (Option 1 - file:///):</strong>
+    <ol>
+      <li>Enable "Allow access to file URLs" in chrome://extensions/</li>
+      <li>Add <code>file:///*</code> to extension domains (Options page)</li>
+      <li>Open this file directly in Chrome</li>
+    </ol>
+    <strong>Setup (Option 2 - localhost):</strong>
+    <ol>
+      <li>Serve this file: <code>python3 -m http.server 8000</code></li>
+      <li>Add <code>http://localhost:8000/*</code> to extension domains (Options page)</li>
+      <li>Open <code>http://localhost:8000/test.html</code></li>
+    </ol>
+    <strong>Test:</strong>
+    <ol>
+      <li>Select SQL text below</li>
+      <li>Right-click → SQLGlot → Convert → To [dialect] → From [dialect]</li>
+      <li>Result copied to clipboard</li>
+    </ol>
+  </div>
+
+  <textarea>SELECT APPROX_DISTINCT(user_id) as unique_users
+FROM events
+WHERE date >= DATE '2024-01-01'</textarea>
+</body>
+</html>

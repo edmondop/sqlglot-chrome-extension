@@ -1,0 +1,51 @@
+[tools]
+bun = "1.1.38"
+
+[env]
+_.path = ["./node_modules/.bin"]
+
+[tasks.install]
+run = "bun install"
+description = "Install dependencies"
+
+[tasks.setup-pyodide]
+run = "bun run setup-pyodide.ts"
+description = "Download and extract Pyodide (~223MB)"
+
+[tasks.setup]
+run = "bun install && mise run setup-pyodide"
+description = "Setup project (install dependencies and download Pyodide)"
+
+[tasks.test]
+run = "bun test src/"
+description = "Run unit tests"
+
+[tasks.test-watch]
+run = "bun test --watch src/"
+description = "Run unit tests in watch mode"
+
+[tasks.build]
+run = "bun run build"
+description = "Build the extension"
+
+[tasks.watch]
+run = "bun run watch"
+description = "Build the extension in watch mode"
+
+[tasks.lint]
+run = "bun run lint"
+description = "Type check the code"
+
+[tasks.test-integration]
+run = "docker build -f Dockerfile.test -t sqlglot-extension-test . && docker run --rm sqlglot-extension-test"
+description = "Run integration tests in Docker (no browser window)"
+
+[tasks.test-integration-ci]
+run = "xvfb-run --auto-servernum playwright test"
+description = "Run integration tests in CI (Linux with xvfb)"
+depends = ["build"]
+
+[tasks.test-all]
+run = "mise run test && mise run test-integration"
+description = "Run all tests (unit + integration)"
+

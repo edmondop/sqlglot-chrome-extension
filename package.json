@@ -1,0 +1,49 @@
+{
+  "name": "sqlglot-chrome-extension",
+  "version": "0.1.0",
+  "description": "Chrome extension bringing sqlglot's SQL dialect transpilation to your browser. Currently supports 20+ SQL dialects with plans to add formatting, validation, and optimization features.",
+  "keywords": [
+    "sql",
+    "sqlglot",
+    "transpiler",
+    "parser",
+    "formatter",
+    "optimizer",
+    "chrome-extension",
+    "presto",
+    "spark",
+    "trino",
+    "hive",
+    "bigquery",
+    "snowflake",
+    "postgres",
+    "mysql",
+    "wasm",
+    "pyodide"
+  ],
+  "license": "MIT",
+  "author": "Edmondo Porcu",
+  "homepage": "https://github.com/edmondop/sqlglot-chrome-extension",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/edmondop/sqlglot-chrome-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/edmondop/sqlglot-chrome-extension/issues"
+  },
+  "scripts": {
+    "build": "bun run build.ts",
+    "watch": "bun run build.ts --watch",
+    "test": "bun test src/",
+    "test:watch": "bun test --watch src/",
+    "test:integration": "playwright test",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "@types/bun": "1.1.13",
+    "@types/chrome": "0.0.268",
+    "playwright": "^1.58.1",
+    "typescript": "5.6.3"
+  }
+}

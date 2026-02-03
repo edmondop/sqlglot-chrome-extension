@@ -1,0 +1,43 @@
+FROM mcr.microsoft.com/playwright:v1.58.1-jammy
+
+WORKDIR /app
+
+# Install required tools
+RUN apt-get update && apt-get install -y unzip curl bzip2 && rm -rf /var/lib/apt/lists/*
+
+# Copy package files
+COPY package.json bun.lockb ./
+
+# Install Bun
+RUN curl -fsSL https://bun.sh/install | bash
+ENV PATH="/root/.bun/bin:${PATH}"
+
+# Install dependencies
+RUN bun install
+
+# Copy source and build files
+COPY . .
+
+# Download Pyodide (required for build)
+RUN mkdir -p ./public/pyodide && \
+    curl -L https://github.com/pyodide/pyodide/releases/download/0.24.1/pyodide-0.24.1.tar.bz2 -o ./public/pyodide/pyodide.tar.bz2 && \
+    cd ./public/pyodide && \
+    tar -xjf pyodide.tar.bz2 && \
+    mv pyodide/* . && \
+    rmdir pyodide && \
+    rm pyodide.tar.bz2
+
+# Build the extension
+RUN bun run build
+
+# Create test script
+RUN echo '#!/bin/bash\n\
+set -e\n\
+Xvfb :99 -screen 0 1280x960x24 &\n\
+export DISPLAY=:99\n\
+sleep 2\n\
+exec node ./node_modules/@playwright/test/cli.js test\n\
+' > /app/run-tests.sh && chmod +x /app/run-tests.sh
+
+# Run tests
+CMD ["/app/run-tests.sh"]
